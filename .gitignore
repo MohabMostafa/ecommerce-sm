@@ -1,0 +1,15 @@
+# Environment variables
+.env
+
+# Docker volumes and persistent data
+db_data/
+wp_data/
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Workspace settings (if any editors used)
+.vscode/
+.idea/
+*.swp

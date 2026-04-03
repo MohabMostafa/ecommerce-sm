@@ -1,0 +1,26 @@
+
+services:
+  db:
+    image: mariadb:10.11
+    container_name: woo_db
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - db_data:/var/lib/mysql
+
+  wordpress:
+    depends_on:
+      - db
+    image: wordpress:latest
+    container_name: woo_wordpress
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:80"
+    env_file: .env
+    volumes:
+      - wp_data:/var/www/html
+      - ./woo-custom-registration-export:/var/www/html/wp-content/plugins/woo-custom-registration-export
+
+volumes:
+  db_data:
+  wp_data:
